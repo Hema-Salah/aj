@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز ميت غمر - اتحاد شباب الدقهلية</title>
+    <!-- Bootstrap RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts - Cairo (Arabic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-white: #FFFFFF;
+            --primary-purple: #402839;
+            --accent-gold: #F7A616;
+            --dark-purple: #2d1c29;
+            --light-purple: #5a3a4f;
+            --silver-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --glass-effect: rgba(255, 255, 255, 0.1);
+            --text-dark: #333;
+            --text-light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navbar */
+        .navbar {
+            background: rgba(64, 40, 57, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            padding: 15px 0;
+        }
+
+        .navbar.scrolled {
+            background: rgba(64, 40, 57, 0.98);
+            padding: 10px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled .navbar-brand img {
+            height: 45px;
+        }
+
+        .navbar-brand .center-name {
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+            margin: 0 8px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-gold) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--accent-gold);
+            bottom: 0;
+            right: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .navbar-toggler {
+            border: none;
+            color: white;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(64, 40, 57, 0.9), rgba(64, 40, 57, 0.7)), 
+                        url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-logo {
+            height: 120px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: var(--accent-gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            min-height: 120px;
+        }
+
+        .typing-text {
+            display: inline-block;
+            overflow: hidden;
+            border-right: 2px solid white;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: white }
+        }
+
+        .hero-buttons .btn {
+            margin: 0 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--dark-purple);
+        }
+
+        .btn-primary:hover {
+            background-color: #e69500;
+            border-color: #e69500;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+
+        .btn-outline-light:hover {
+            background-color: white;
+            color: var(--primary-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Section Dividers */
+        .section-divider {
+            height: 6px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            margin: 0 auto;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 3px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: var(--dark-purple);
+            color: white;
+            padding: 60px 0;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(247, 166, 22, 0.2);
+            border-radius: 15px;
+            margin: 60px 20px 0;
+        }
+
+        .quote-text {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            color: var(--accent-gold);
+        }
+
+        .quote-author {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            opacity: 0.9;
+        }
+
+        /* Leaders Section */
+        .leaders-section {
+            padding: 80px 0 60px;
+            background: white;
+        }
+
+        .leaders-title-wrapper {
+            text-align: center;
+            margin: 30px 0 40px;
+            position: relative;
+        }
+
+        .leaders-floating-title {
+            font-size: 3rem;
+            color: var(--primary-purple);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .leaders-subtitle {
+            font-size: 1.3rem;
+            font-weight: 600;
+            line-height: 1.7;
+            margin: 20px auto 40px;
+            max-width: 800px;
+            color: var(--light-purple);
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            border-top: 4px solid var(--accent-gold);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(247, 166, 22, 0.15);
+        }
+
+        .card-header {
+            background: var(--primary-purple);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: none;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        /* Leader Card */
+        .leader-card {
+            height: 100%;
+        }
+
+        .leader-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .leader-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            margin-bottom: 5px;
+        }
+
+        .leader-position {
+            font-size: 1rem;
+            color: var(--light-purple);
+            margin-bottom: 15px;
+        }
+
+        .leader-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .leader-social a {
+            color: var(--primary-purple);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .leader-social a:hover {
+            color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        /* Statistics Section */
+        .statistics-section {
+            padding: 80px 0;
+            background: var(--silver-gradient);
+        }
+
+        .statistics-title-wrapper {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .statistics-floating-title {
+            font-size: 3rem;
+            color: #8B4513;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            border-top: 5px solid var(--primary-purple);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(64, 40, 57, 0.15);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--primary-purple);
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .stat-title {
+            font-size: 1.1rem;
+            color: var(--light-purple);
+            font-weight: 600;
+        }
+
+        /* Committees Section */
+        .committees-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .committees-title-wrapper {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .committees-floating-title {
+            font-size: 3rem;
+            color: var(--primary-purple);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .committee-card {
+            height: 100%;
+        }
+
+        .committee-icon {
+            font-size: 2.5rem;
+            color: var(--primary-purple);
+            margin-bottom: 15px;
+        }
+
+        /* Activities Section */
+        .activities-section {
+            padding: 80px 0;
+            background: var(--silver-gradient);
+        }
+
+        .activities-title-wrapper {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .activities-floating-title {
+            font-size: 3rem;
+            color: var(--primary-purple);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .activity-card {
+            height: 100%;
+        }
+
+        .activity-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+
+        /* Join Section */
+        .join-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .join-title-wrapper {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .join-floating-title {
+            font-size: 3rem;
+            color: var(--primary-purple);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .join-form {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--primary-purple);
+        }
+
+        .form-control {
+            height: 50px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 0.25rem rgba(64, 40, 57, 0.25);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            background: var(--silver-gradient);
+        }
+
+        .contact-title-wrapper {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .contact-floating-title {
+            font-size: 3rem;
+            color: var(--primary-purple);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .contact-info {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            border: 2px solid var(--primary-purple);
+        }
+
+        .contact-detail {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary-purple);
+            margin-left: 15px;
+            margin-top: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-purple);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent-gold);
+            transform: translateY(-3px);
+            color: var(--primary-purple);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-purple);
+            color: white;
+            padding: 60px 0 30px;
+            position: relative;
+        }
+
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 20px;
+        }
+
+        .footer-about {
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .footer-links h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            color: var(--accent-gold);
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: var(--accent-gold);
+            bottom: -8px;
+            right: 0;
+            border-radius: 2px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-right: 5px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-bottom {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 991.98px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-logo {
+                height: 100px;
+            }
+            
+            .navbar-brand .center-name {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .hero-logo {
+                height: 80px;
+            }
+            
+            .leaders-floating-title,
+            .statistics-floating-title,
+            .committees-floating-title,
+            .activities-floating-title,
+            .join-floating-title,
+            .contact-floating-title {
+                font-size: 2.2rem;
+            }
+            
+            .navbar-brand .center-name {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://i.postimg.cc/W1zdGt5M/Picsart-25-12-31-22-03-18-135.png" alt="اتحاد شباب الدقهلية">
+                <div class="d-flex flex-column">
+                    <span class="center-name">مركز ميت غمر</span>
+                    <small style="color: var(--accent-gold); font-size: 0.8rem;">اتحاد شباب الدقهلية</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">عن المركز</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#leaders">قادة المركز</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#statistics">الإحصائيات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#committees">اللجان</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#activities">الأنشطة</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#join">انضم إلينا</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">تواصل معنا</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <img src="https://i.postimg.cc/W1zdGt5M/Picsart-25-12-31-22-03-18-135.png" alt="اتحاد شباب الدقهلية" class="hero-logo">
+            <h1 class="hero-title">مركز ميت غمر</h1>
+            <p class="hero-subtitle">
+                <span class="typing-text" id="typing-text">قلب النشاط الشبابي في عروس الدقهلية</span>
+            </p>
+            <div class="hero-buttons">
+                <a href="#join" class="btn btn-primary">انضم إلينا</a>
+                <a href="#activities" class="btn btn-outline-light">أنشطتنا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="leaders-floating-title">عن مركز ميت غمر</h2>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <p class="lead" style="color: var(--primary-purple); font-weight: 600;">مركز ميت غمر هو أحد المراكز السبعة التابعة لاتحاد شباب الدقهلية، ويقع في مدينة ميت غمر، عروس الدقهلية. يهدف المركز إلى تمكين الشباب وتنمية مهاراتهم القيادية والعملية.</p>
+                        <p style="color: var(--light-purple);">يعمل المركز تحت مظلة اتحاد شباب الدقهلية لتحقيق رؤية التنمية الشاملة للشباب في محافظة الدقهلية، من خلال برامج وأنشطة متنوعة تلبي احتياجات الشباب في مختلف المجالات.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="مركز ميت غمر" 
+                             class="img-fluid rounded shadow" 
+                             style="max-height: 400px; border: 4px solid var(--accent-gold);">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quote-section mt-5">
+                <div class="container text-center">
+                    <p class="quote-text">"شباب ميت غمر.. إرث عريق ومستقبل واعد"</p>
+                    <p class="quote-author">- شعار مركز ميت غمر</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Leaders Section -->
+    <section id="leaders" class="leaders-section">
+        <div class="container">
+            <div class="leaders-title-wrapper">
+                <h2 class="leaders-floating-title">قادة المركز</h2>
+                <p class="leaders-subtitle">فريق العمل الذي يقود مسيرة مركز ميت غمر نحو التميز</p>
+            </div>
+            
+            <div class="row">
+                <!-- Card 1 -->
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="card leader-card">
+                        <div class="card-header">
+                            <h3 class="card-title">منسق المركز</h3>
+                        </div>
+                        <div class="card-body text-center">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 alt="القائد أحمد مصطفى" 
+                                 class="leader-photo">
+                            <h4 class="leader-name">القائد أحمد مصطفى</h4>
+                            <p class="leader-position">منسق مركز ميت غمر</p>
+                            <p class="text-muted" style="color: var(--light-purple);">يشرف على إدارة المركز وتنفيذ الخطط الاستراتيجية والتواصل مع قيادة الاتحاد.</p>
+                            <div class="leader-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card leader-card">
+                        <div class="card-header">
+                            <h3 class="card-title">نائب المنسق</h3>
+                        </div>
+                        <div class="card-body text-center">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 alt="القائدة منى محمد" 
+                                 class="leader-photo">
+                            <h4 class="leader-name">القائدة منى محمد</h4>
+                            <p class="leader-position">نائب منسق المركز</p>
+                            <p class="text-muted" style="color: var(--light-purple);">تدعم المنسق في إدارة الفريق ومتابعة تنفيذ الأنشطة والبرامج.</p>
+                            <div class="leader-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card leader-card">
+                        <div class="card-header">
+                            <h3 class="card-title">مسؤول اللجان</h3>
+                        </div>
+                        <div class="card-body text-center">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 alt="القائد محمود علي" 
+                                 class="leader-photo">
+                            <h4 class="leader-name">القائد محمود علي</h4>
+                            <p class="leader-position">مسؤول اللجان</p>
+                            <p class="text-muted" style="color: var(--light-purple);">يشرف على تنسيق عمل اللجان المختلفة وضمان تحقيق أهدافها.</p>
+                            <div class="leader-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Statistics Section -->
+    <section id="statistics" class="statistics-section">
+        <div class="container">
+            <div class="statistics-title-wrapper">
+                <h2 class="statistics-floating-title" style="color: #8B4513;">إحصائيات المركز</h2>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-2 col-sm-4 mb-4" data-aos="fade-up">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number">380+</div>
+                        <div class="stat-title">عضو نشط</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-2 col-sm-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-number">28</div>
+                        <div class="stat-title">فعالية سنوية</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-2 col-sm-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="stat-number">22</div>
+                        <div class="stat-title">دورة تدريبية</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-2 col-sm-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="stat-number">15</div>
+                        <div class="stat-title">مبادرة مجتمعية</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-2 col-sm-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="stat-number">10</div>
+                        <div class="stat-title">شراكة مجتمعية</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-2 col-sm-4 mb-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-number">5</div>
+                        <div class="stat-title">جوائز وتكريمات</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Committees Section -->
+    <section id="committees" class="committees-section">
+        <div class="container">
+            <div class="committees-title-wrapper">
+                <h2 class="committees-floating-title">لجان المركز</h2>
+                <p class="leaders-subtitle">لجان متخصصة تعمل بتكامل لتحقيق أهداف المركز</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-3 mb-4" data-aos="fade-up">
+                    <div class="card committee-card">
+                        <div class="card-body text-center">
+                            <div class="committee-icon">
+                                <i class="fas fa-users-cog"></i>
+                            </div>
+                            <h4 class="card-title" style="color: var(--primary-purple);">الموارد البشرية</h4>
+                            <p class="text-muted" style="color: var(--light-purple);">إدارة وتطوير الكوادر البشرية في المركز وتنظيم عمليات التدريب والتأهيل.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card committee-card">
+                        <div class="card-body text-center">
+                            <div class="committee-icon">
+                                <i class="fas fa-sitemap"></i>
+                            </div>
+                            <h4 class="card-title" style="color: var(--primary-purple);">التنظيم</h4>
+                            <p class="text-muted" style="color: var(--light-purple);">تنظيم الفعاليات والأنشطة وإدارة الجدول الزمني للمركز.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card committee-card">
+                        <div class="card-body text-center">
+                            <div class="committee-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h4 class="card-title" style="color: var(--primary-purple);">العلاقات العامة</h4>
+                            <p class="text-muted" style="color: var(--light-purple);">التواصل مع المؤسسات المجتمعية وبناء شراكات استراتيجية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card committee-card">
+                        <div class="card-body text-center">
+                            <div class="committee-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h4 class="card-title" style="color: var(--primary-purple);">الميديا</h4>
+                            <p class="text-muted" style="color: var(--light-purple);">التغطية الإعلامية والتسويق الرقمي لأنشطة المركز.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Activities Section -->
+    <section id="activities" class="activities-section">
+        <div class="container">
+            <div class="activities-title-wrapper">
+                <h2 class="activities-floating-title">أنشطة المركز</h2>
+                <p class="leaders-subtitle">برامج وفعاليات متنوعة لتنمية قدرات الشباب</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="card activity-card">
+                        <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             class="activity-img" 
+                             alt="تدريبات مهاراتية">
+                        <div class="card-body">
+                            <h4 class="card-title" style="color: var(--primary-purple);">تدريبات المهارات</h4>
+                            <p class="text-muted" style="color: var(--light-purple);">برامج تدريبية لتنمية المهارات الشخصية والمهنية للشباب.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card activity-card">
+                        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             class="activity-img" 
+                             alt="فعاليات ثقافية">
+                        <div class="card-body">
+                            <h4 class="card-title" style="color: var(--primary-purple);">فعاليات ثقافية</h4>
+                            <p class="text-muted" style="color: var(--light-purple);">أنشطة ثقافية وفنية تعزز الهوية الوطنية والتراث المحلي.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card activity-card">
+                        <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             class="activity-img" 
+                             alt="رحلات ترفيهية">
+                        <div class="card-body">
+                            <h4 class="card-title" style="color: var(--primary-purple);">رحلات ترفيهية</h4>
+                            <p class="text-muted" style="color: var(--light-purple);">رحلات وأنشطة ترفيهية لتعزيز روح الفريق والترفيه عن الأعضاء.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Join Section -->
+    <section id="join" class="join-section">
+        <div class="container">
+            <div class="join-title-wrapper">
+                <h2 class="join-floating-title">انضم إلى مركز ميت غمر</h2>
+                <p class="leaders-subtitle">كن جزءًا من عائلة اتحاد شباب الدقهلية في ميت غمر</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="join-form">
+                        <form id="joinForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label" style="color: var(--primary-purple);">الاسم الكامل</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label" style="color: var(--primary-purple);">رقم الهاتف</label>
+                                        <input type="tel" class="form-control" id="phone" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="age" class="form-label" style="color: var(--primary-purple);">العمر</label>
+                                        <input type="number" class="form-control" id="age" min="15" max="35" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="education" class="form-label" style="color: var(--primary-purple);">المستوى التعليمي</label>
+                                        <select class="form-control" id="education" required>
+                                            <option value="">اختر المستوى</option>
+                                            <option value="school">طالب مدرسة</option>
+                                            <option value="university">طالب جامعة</option>
+                                            <option value="graduate">خريج</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="committee" class="form-label" style="color: var(--primary-purple);">اللجنة المفضلة</label>
+                                <select class="form-control" id="committee" required>
+                                    <option value="">اختر اللجنة</option>
+                                    <option value="hr">الموارد البشرية</option>
+                                    <option value="org">التنظيم</option>
+                                    <option value="pr">العلاقات العامة</option>
+                                    <option value="media">الميديا</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="message" class="form-label" style="color: var(--primary-purple);">رسالتك</label>
+                                <textarea class="form-control" id="message" rows="3" placeholder="أخبرنا عن اهتماماتك وأسباب رغبتك في الانضمام"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100 py-3">إرسال طلب الانضمام</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-title-wrapper">
+                <h2 class="contact-floating-title">تواصل معنا</h2>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4" data-aos="fade-right">
+                    <div class="contact-info">
+                        <h3 class="mb-4" style="color: var(--primary-purple);">معلومات التواصل</h3>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt contact-icon"></i>
+                            <div>
+                                <h5 style="color: var(--primary-purple);">العنوان</h5>
+                                <p style="color: var(--light-purple);">مركز ميت غمر - مدينة ميت غمر - محافظة الدقهلية</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-phone contact-icon"></i>
+                            <div>
+                                <h5 style="color: var(--primary-purple);">الهاتف</h5>
+                                <p style="color: var(--light-purple);">+20 100 765 4321</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope contact-icon"></i>
+                            <div>
+                                <h5 style="color: var(--primary-purple);">البريد الإلكتروني</h5>
+                                <p style="color: var(--light-purple);">mitghamr@dakahilayouth.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4" data-aos="fade-left">
+                    <div class="contact-info">
+                        <h3 class="mb-4" style="color: var(--primary-purple);">مواعيد العمل</h3>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-calendar-alt contact-icon"></i>
+                            <div>
+                                <h5 style="color: var(--primary-purple);">الأيام</h5>
+                                <p style="color: var(--light-purple);">الأحد إلى الخميس</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-clock contact-icon"></i>
+                            <div>
+                                <h5 style="color: var(--primary-purple);">المواعيد</h5>
+                                <p style="color: var(--light-purple);">10:00 صباحًا - 4:00 مساءً</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-users contact-icon"></i>
+                            <div>
+                                <h5 style="color: var(--primary-purple);">اجتماعات الأعضاء</h5>
+                                <p style="color: var(--light-purple);">كل يوم سبت - 6:00 مساءً</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <a href="#join" class="btn btn-primary w-100 py-3">
+                                <i class="fas fa-user-plus me-2"></i>
+                                انضم إلينا الآن
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="https://i.postimg.cc/W1zdGt5M/Picsart-25-12-31-22-03-18-135.png" 
+                         alt="اتحاد شباب الدقهلية" 
+                         class="footer-logo">
+                    <p class="footer-about">
+                        مركز ميت غمر - أحد مراكز اتحاد شباب الدقهلية، يعمل على تمكين الشباب وتنمية مهاراتهم في مدينة ميت غمر، عروس الدقهلية.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h3>روابط سريعة</h3>
+                        <ul>
+                            <li><a href="#home">الرئيسية</a></li>
+                            <li><a href="#about">عن المركز</a></li>
+                            <li><a href="#leaders">قادة المركز</a></li>
+                            <li><a href="#statistics">الإحصائيات</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h3>أقسام المركز</h3>
+                        <ul>
+                            <li><a href="#committees">اللجان</a></li>
+                            <li><a href="#activities">الأنشطة</a></li>
+                            <li><a href="#join">الانضمام</a></li>
+                            <li><a href="#contact">التواصل</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-links">
+                        <h3>النشرة الإخبارية</h3>
+                        <p>اشترك ليصلك كل جديد عن فعاليات وبرامج المركز</p>
+                        <form class="mt-3">
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="بريدك الإلكتروني" required>
+                                <button class="btn btn-outline-light" type="submit" style="border-color: var(--accent-gold); color: var(--accent-gold);">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 مركز ميت غمر - اتحاد شباب الدقهلية. جميع الحقوق محفوظة.</p>
+                <p>تصميم وتطوير: فريق اتحاد شباب الدقهلية</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Typing Animation
+        const texts = [
+            "قلب النشاط الشبابي في عروس الدقهلية",
+            "نحو شباب مؤهل وقادر على صنع التغيير",
+            "معًا نرتقي بمستقبل شباب ميت غمر",
+            "تمكين الشباب.. بناء الوطن"
+        ];
+        
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function typeText() {
+            const currentText = texts[textIndex];
+            const typingElement = document.getElementById('typing-text');
+            
+            if (isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            if (!isDeleting && charIndex === currentText.length) {
+                setTimeout(() => isDeleting = true, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+            }
+            
+            const speed = isDeleting ? 50 : 100;
+            setTimeout(typeText, speed);
+        }
+        
+        // Start typing animation
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(typeText, 1000);
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+            
+            // Form submission
+            document.getElementById('joinForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('تم استلام طلبك بنجاح! سنتصل بك قريبًا.');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
